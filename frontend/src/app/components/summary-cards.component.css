@@ -1,0 +1,30 @@
+.cards {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+article {
+  background: linear-gradient(135deg, rgba(255, 244, 219, 0.98), rgba(232, 244, 251, 0.98));
+  border-radius: 20px;
+  padding: 18px;
+}
+
+span {
+  color: #597280;
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+strong {
+  color: #102230;
+  font-size: 1.6rem;
+}
+
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

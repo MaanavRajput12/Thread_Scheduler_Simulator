@@ -1,0 +1,140 @@
+.panel {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(16, 34, 48, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 28px 60px rgba(16, 34, 48, 0.12);
+  padding: 24px;
+}
+
+.panel-head,
+.top-grid,
+.toolbar,
+.thread-grid,
+.actions {
+  display: grid;
+  gap: 16px;
+}
+
+.panel-head {
+  align-items: start;
+  grid-template-columns: 1.4fr 1fr;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: #b85c38;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.description {
+  color: #556f7d;
+  margin: 0;
+}
+
+.top-grid {
+  align-items: end;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.toolbar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 20px 0;
+}
+
+.threads {
+  display: grid;
+  gap: 14px;
+}
+
+.thread-card {
+  background: linear-gradient(135deg, rgba(255, 245, 229, 0.9), rgba(237, 246, 251, 0.92));
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.thread-meta {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.thread-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 8px;
+}
+
+label span {
+  color: #4a6270;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  border-radius: 14px;
+  font: inherit;
+}
+
+input,
+select {
+  background: white;
+  border: 1px solid rgba(16, 34, 48, 0.14);
+  padding: 12px 14px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  padding: 12px 16px;
+}
+
+button[type='submit'] {
+  background: #102230;
+  color: white;
+}
+
+.ghost,
+.remove {
+  background: #edf2f5;
+  color: #102230;
+}
+
+.actions {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 20px;
+}
+
+.toggle {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.toggle input {
+  width: 18px;
+}
+
+.form-error {
+  color: #b42318;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 960px) {
+  .panel-head,
+  .top-grid,
+  .toolbar,
+  .thread-grid,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

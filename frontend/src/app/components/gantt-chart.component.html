@@ -1,0 +1,28 @@
+<section class="chart-shell">
+  <div class="chart-header">
+    <div>
+      <p class="eyebrow">Execution Flow</p>
+      <h3>Gantt chart</h3>
+    </div>
+    <p class="time-pill">Current time: {{ currentTime }}</p>
+  </div>
+
+  <div class="chart-scroll">
+    <div class="track">
+      <div
+        *ngFor="let segment of result.ganttChart"
+        class="segment"
+        [class.active]="isActive(segment)"
+        [style.width.%]="segmentWidth(segment)"
+        [style.background]="segmentColor(segment.threadId)"
+        [attr.title]="segment.threadId + ' | ' + segment.startTime + ' to ' + segment.endTime">
+        <strong>{{ segment.threadId }}</strong>
+        <small>{{ segment.startTime }}-{{ segment.endTime }}</small>
+      </div>
+    </div>
+
+    <div class="axis">
+      <span *ngFor="let tick of boundaries()">{{ tick }}</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<main class="page-shell">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Systems Studio</p>
+      <h1>Thread Scheduler Simulator</h1>
+      <p class="intro">
+        Explore classic and advanced CPU scheduling strategies with a richer teaching UI: stronger validation,
+        workload import and export, step-by-step playback, and detailed performance metrics.
+      </p>
+    </div>
+    <div class="hero-card">
+      <p>Now included</p>
+      <ul>
+        <li>Priority and preemptive priority scheduling</li>
+        <li>Multilevel feedback queue simulation</li>
+        <li>Response time, throughput, CPU utilization, and context switches</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <app-scheduler-form (simulate)="runSimulation($event)"></app-scheduler-form>
+
+    <section class="results-column">
+      <p *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</p>
+
+      <section class="empty-state" *ngIf="!result && !loading">
+        <h2>Ready to simulate</h2>
+        <p>Load a sample workload or define your own threads to see execution flow, queue states, and performance metrics.</p>
+      </section>
+
+      <section class="empty-state" *ngIf="loading">
+        <h2>Running simulation</h2>
+        <p>Computing the schedule, timeline, and derived metrics.</p>
+      </section>
+
+      <ng-container *ngIf="result as schedule">
+        <app-summary-cards [result]="schedule"></app-summary-cards>
+        <app-gantt-chart [result]="schedule" [currentTime]="currentTime"></app-gantt-chart>
+        <app-timeline-player [timeline]="schedule.timeline" [totalTime]="schedule.totalTime" (timeChange)="updateTime($event)"></app-timeline-player>
+        <app-results-table [result]="schedule"></app-results-table>
+      </ng-container>
+    </section>
+  </section>
+</main>

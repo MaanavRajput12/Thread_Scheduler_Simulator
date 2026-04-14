@@ -1,0 +1,30 @@
+<section class="player-shell">
+  <div class="player-head">
+    <div>
+      <p class="eyebrow">Step-by-step Mode</p>
+      <h3>Playback</h3>
+    </div>
+    <button type="button" (click)="togglePlayback()">{{ playing ? 'Pause' : 'Play' }}</button>
+  </div>
+
+  <input #timeSlider type="range" min="0" [max]="totalTime" [value]="currentTime" (input)="updateTime(timeSlider.value)">
+
+  <div class="state-grid" *ngIf="currentStep as step">
+    <article>
+      <span>Active Thread</span>
+      <strong>{{ step.activeThreadId }}</strong>
+    </article>
+    <article>
+      <span>Ready Queue</span>
+      <strong>{{ step.readyQueue.length ? step.readyQueue.join(', ') : 'Empty' }}</strong>
+    </article>
+    <article>
+      <span>Completed</span>
+      <strong>{{ step.completedThreads.length ? step.completedThreads.join(', ') : 'None' }}</strong>
+    </article>
+    <article>
+      <span>Note</span>
+      <strong>{{ step.note }}</strong>
+    </article>
+  </div>
+</section>

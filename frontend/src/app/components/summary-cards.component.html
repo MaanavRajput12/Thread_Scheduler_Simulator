@@ -1,0 +1,26 @@
+<section class="cards">
+  <article>
+    <span>Average Turnaround</span>
+    <strong>{{ result.averageTurnaroundTime | number: '1.2-2' }}</strong>
+  </article>
+  <article>
+    <span>Average Waiting</span>
+    <strong>{{ result.averageWaitingTime | number: '1.2-2' }}</strong>
+  </article>
+  <article>
+    <span>Average Response</span>
+    <strong>{{ result.averageResponseTime | number: '1.2-2' }}</strong>
+  </article>
+  <article>
+    <span>Throughput</span>
+    <strong>{{ result.throughput | number: '1.2-2' }}</strong>
+  </article>
+  <article>
+    <span>CPU Utilization</span>
+    <strong>{{ result.cpuUtilization | number: '1.2-2' }}%</strong>
+  </article>
+  <article>
+    <span>Context Switches</span>
+    <strong>{{ result.contextSwitchCount }}</strong>
+  </article>
+</section>

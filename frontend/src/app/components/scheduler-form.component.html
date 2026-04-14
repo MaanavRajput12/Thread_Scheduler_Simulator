@@ -1,0 +1,79 @@
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">Simulation Setup</p>
+      <h2>Configure the workload</h2>
+    </div>
+    <p class="description">{{ selectedAlgorithm.description }}</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="top-grid">
+      <label>
+        <span>Algorithm</span>
+        <select formControlName="algorithm">
+          <option *ngFor="let algorithm of algorithms" [value]="algorithm.value">{{ algorithm.label }}</option>
+        </select>
+      </label>
+
+      <label *ngIf="requiresTimeQuantum">
+        <span>Time Quantum</span>
+        <input type="number" min="1" formControlName="timeQuantum">
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" formControlName="autoGenerateIds" (change)="toggleAutoIds()">
+        <span>Auto-generate thread IDs</span>
+      </label>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="ghost" (click)="loadSample()">Load Sample</button>
+      <button type="button" class="ghost" (click)="resetForm()">Reset</button>
+      <button type="button" class="ghost" (click)="exportConfig()">Export JSON</button>
+      <button type="button" class="ghost" (click)="openImport()">Import JSON</button>
+      <input #importInput type="file" accept="application/json" hidden (change)="importConfig($event)">
+    </div>
+
+    <div class="threads" formArrayName="threads">
+      <div
+        class="thread-card"
+        *ngFor="let thread of threads.controls; let i = index; trackBy: trackByIndex"
+        [formGroupName]="i">
+        <div class="thread-meta">
+          <strong>Thread {{ i + 1 }}</strong>
+          <button type="button" class="remove" (click)="removeThread(i)">Remove</button>
+        </div>
+
+        <div class="thread-grid">
+          <label>
+            <span>Thread ID</span>
+            <input type="text" formControlName="id" [readonly]="form.controls.autoGenerateIds.value">
+          </label>
+
+          <label>
+            <span>Arrival Time</span>
+            <input type="number" min="0" formControlName="arrivalTime">
+          </label>
+
+          <label>
+            <span>Burst Time</span>
+            <input type="number" min="1" formControlName="burstTime">
+          </label>
+
+          <label *ngIf="requiresPriority">
+            <span>Priority</span>
+            <input type="number" min="0" max="100" formControlName="priority">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <p class="form-error" *ngIf="threads.errors?.['duplicateIds']">Thread IDs must be unique.</p>
+
+    <div class="actions">
+      <button type="button" class="ghost" (click)="addThread()">Add Thread</button>
+      <button type="submit">Run Simulation</button>
+    </div>
+  </form>
+</section>
